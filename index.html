@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Portfolio | Black Theme</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+        
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+            border-color: rgba(59, 130, 246, 0.5);
+        }
+        
+        .skill-bar {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            border-radius: 4px;
+            transition: width 1.5s ease;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -20px;
+            top: 0;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #3b82f6;
+            border: 3px solid #1e293b;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: -14px;
+            top: 12px;
+            width: 2px;
+            height: calc(100% - 12px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .project-card {
+            perspective: 1000px;
+        }
+        
+        .project-inner {
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        
+        .project-card:hover .project-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .project-front, .project-back {
+            backface-visibility: hidden;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .project-back {
+            transform: rotateY(180deg);
+            background: rgba(15, 23, 42, 0.9);
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .glow {
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+        }
+        
+        .typewriter {
+            overflow: hidden;
+            border-right: .15em solid #3b82f6;
+            white-space: nowrap;
+            margin: 0 auto;
+            letter-spacing: .15em;
+            animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: #3b82f6 }
+        }
+    </style>
+</head>
+<body>
+    <div id="particles-js"></div>
+    
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-black bg-opacity-80 backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="text-white text-xl font-bold gradient-text">Zehiu.</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#home" class="px-3 py-2 rounded-md text-sm font-medium text-white hover:text-blue-400 transition">Home</a>
+                        <a href="#about" class="px-3 py-2 rounded-md text-sm font-medium text-gray-300 hover:text-blue-400 transition">About</a>
+                        <a href="#skills" class="px-3 py-2 rounded-md text-sm font-medium text-gray-300 hover:text-blue-400 transition">Skills</a>
+                        <a href="#projects" class="px-3 py-2 rounded-md text-sm font-medium text-gray-300 hover:text-blue-400 transition">Projects</a>
+                        <a href="#contact" class="px-3 py-2 rounded-md text-sm font-medium text-gray-300 hover:text-blue-400 transition">Contact</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white focus:outline-none">
+                        <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-black bg-opacity-90">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="block px-3 py-2 rounded-md text-base font-medium text-white hover:text-blue-400">Home</a>
+                <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-blue-400">About</a>
+                <a href="#skills" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-blue-400">Skills</a>
+                <a href="#projects" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-blue-400">Projects</a>
+                <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-blue-400">Contact</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center pt-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto text-center">
+            <div class="floating mb-8">
+                <img src="Assets/profile.jpeg" alt="Profile" class="w-40 h-52 rounded-full mx-auto border-4 border-blue-500 glow">
+            </div>
+            <h1 class="text-4xl md:text-6xl font-bold mb-4">
+                Hi, I'm <span class="gradient-text">Sergio Puertas Pérez</span>
+            </h1>
+            <div class="typewriter text-xl md:text-2xl text-gray-300 mb-8">
+                ML/AI Engineer & BI Analys
+            </div>
+            <div class="flex justify-center space-x-4">
+                <a href="#contact" class="px-6 py-3 bg-blue-600 hover:bg-blue-700 rounded-md text-white font-medium transition transform hover:-translate-y-1">
+                    Contact Me
+                </a>
+                <a href="#projects" class="px-6 py-3 border border-gray-600 hover:border-blue-400 rounded-md text-white font-medium transition transform hover:-translate-y-1">
+                    View Work
+                </a>
+            </div>
+            <div class="mt-12 flex justify-center space-x-6">
+                <a href="https://github.com/sergiopuertas/" class="text-gray-400 hover:text-blue-400 transition">
+                    <i class="fab fa-github text-2xl"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/sergio-puertas-p%C3%A9rez-88a285243/" class="text-gray-400 hover:text-blue-400 transition">
+                    <i class="fab fa-linkedin text-2xl"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- About Section -->
+    <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-black to-gray-900">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">
+                <span class="gradient-text">About Me</span>
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="relative">
+                    <div class="w-full h-80 bg-gray-800 rounded-lg overflow-hidden relative">
+                        <img src="Assets/abtme.jpeg" alt="About" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-blue-500 opacity-20"></div>
+                    </div>
+                    <div class="absolute -bottom-6 -left-6 w-32 h-32 border-4 border-blue-500 rounded-lg bg-gray-900 flex items-center justify-center">
+                        <span class="text-4xl font-bold gradient-text">5+</span>
+                        <span class="text-xs text-gray-300 absolute bottom-2">Years of Experience</span>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-2xl font-semibold mb-4">Who am I?</h3>
+                    <p class="text-gray-300 mb-6">
+                        I'm a passionate AI Engineer and BI Developer with expertise in creating light ML solutions as well as concise dashboards for a meaninful data visualization. 
+                        With over 5 years of experience, I specialize in Pytorch models and Streamlit Apps, as well as PowerBI and SQL.
+                        I love turning complex problems into simple, beautiful and intuitive solutions.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-4 mb-8">
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-blue-500 mr-2"></i>
+                            <span class="text-gray-300">Data Visualization</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-blue-500 mr-2"></i>
+                            <span class="text-gray-300">Streamlit Apps</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-blue-500 mr-2"></i>
+                            <span class="text-gray-300">Natural Language Processing</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-blue-500 mr-2"></i>
+                            <span class="text-gray-300">AI Solutions</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-wrap gap-4">
+                        <div class="px-4 py-2 bg-gray-800 rounded-full flex items-center">
+                            <div class="w-2 h-2 bg-blue-500 rounded-full mr-2"></div>
+                            <span class="text-sm text-gray-300">Available for Freelance</span>
+                        </div>
+                        <div class="px-4 py-2 bg-gray-800 rounded-full flex items-center">
+                            <div class="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
+                            <span class="text-sm text-gray-300">Open to Part-time</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Experience Timeline -->
+            <div class="mt-20">
+                <h3 class="text-2xl font-semibold mb-8 text-center">My Journey</h3>
+                
+                <div class="relative max-w-3xl mx-auto">
+                    <div class="border-l-2 border-gray-700 pl-8 space-y-10">
+                        <div class="relative timeline-item">
+                            <div class="bg-gray-800 p-6 rounded-lg card-hover">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-blue-400 font-medium">Company Intership</span>
+                                    <span class="text-sm text-gray-400">Feb 2025 - May 2025</span>
+                                </div>
+                                <h4 class="text-xl font-semibold mb-2">IPS-Minsait</h4>
+                                <p class="text-gray-300">
+                                    Internship in the field of Data Science and Engineering. I worked on several projects related to the analysis of crime in Los Angeles. Developed a descriptive BI Dashboard as well as Streamlit Apps, FastAPI available API and traffic monitoring platform.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="relative timeline-item">
+                            <div class="bg-gray-800 p-6 rounded-lg card-hover">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-blue-400 font-medium">Erasmus Student</span>
+                                    <span class="text-sm text-gray-400">2023 - 2024</span>
+                                </div>
+                                <h4 class="text-xl font-semibold mb-2">Université de Liège</h4>
+                                <p class="text-gray-300">
+                                    Erasmus studies in Belgium. Courses in Machine Learning, Deep Learning and Natural Language Processing. I discovered what I love.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="relative timeline-item">
+                            <div class="bg-gray-800 p-6 rounded-lg card-hover">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-blue-400 font-medium">Investigation internship</span>
+                                    <span class="text-sm text-gray-400">2022 - 2023</span>
+                                </div>
+                                <h4 class="text-xl font-semibold mb-2">C.I.T.E.E.C</h4>
+                                <p class="text-gray-300">
+                                    Scientific internship in the field of Hydraulics Engineering. Programming of a visuaization station for predictive flooding with Processing and LiDAR technologies
+                                </p>
+                            </div>
+                        </div>
+                        <div class="bg-gray-800 p-6 rounded-lg card-hover">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-blue-400 font-medium">University Degreee Student</span>
+                                <span class="text-sm text-gray-400">2021 - Present</span>
+                            </div>
+                            <h4 class="text-xl font-semibold mb-2">Universidade da Coruña</h4>
+                            <p class="text-gray-300">
+                                Bachelor's degree in Computer Science. Currently studying the last year of the degree.
+                            </p>
+                        </div>
+                        
+                        <div class="relative timeline-item">
+                            <div class="bg-gray-800 p-6 rounded-lg card-hover">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-blue-400 font-medium">High School Student</span>
+                                    <span class="text-sm text-gray-400">2019 - 20221</span>
+                                </div>
+                                <h4 class="text-xl font-semibold mb-2">IES Miraflores</h4>
+                                <p class="text-gray-300">
+                                    Graduated with honours (M.H. 9,8/10) in the "Bacharelato de Excelencia en Ciencia e Tecnoloxía".
+                                    Participated in STEMBach project and conducted a project in collaboration with Universidade da Coruña: "Analysis of Microplastics in the ocean".
+                                    ABAU mark: 13,64/14. Got awarded with the "Premio aos Mellores Expedientes" by USC. 
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 px-4 sm:px-6 lg:px-8 bg-gray-900">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">
+                <span class="gradient-text">My Skills</span>
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-2xl font-semibold mb-6">Technical Skills</h3>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-300">Pytorch</span>
+                                <span class="text-blue-400">95%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-300">Streamlit</span>
+                                <span class="text-blue-400">90%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-300">PowerBI</span>
+                                <span class="text-blue-400">85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-300">Git</span>
+                                <span class="text-blue-400">80%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 80%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-2xl font-semibold mb-6">Professional Skills</h3>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-300">Customer Relations</span>
+                                <span class="text-blue-400">95%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-300">Project Management</span>
+                                <span class="text-blue-400">90%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-300">Critical Thinking</span>
+                                <span class="text-blue-400">85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-300">Team Leadership</span>
+                                <span class="text-blue-400">80%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 80%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tech Stack -->
+            <div class="mt-16">
+                <h3 class="text-2xl font-semibold mb-8 text-center">Tech Stack</h3>
+                
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-6">
+                    <div class="bg-gray-800 p-6 rounded-lg flex flex-col items-center card-hover">
+                        <i class="fab fa-python text-4xl text-yellow-400 mb-2"></i>
+                        <span class="text-gray-300">Python</span>
+                    </div>
+                    <div class="bg-gray-800 p-6 rounded-lg flex flex-col items-center card-hover">
+                        <i class="fas fa-fire text-4xl text-orange-500 mb-2"></i>
+                        <span class="text-gray-300">PyTorch</span>
+                    </div>
+                    <div class="bg-gray-800 p-6 rounded-lg flex flex-col items-center card-hover">
+                        <i class="fas fa-rocket text-4xl text-teal-500 mb-2"></i>
+                        <span class="text-gray-300">FastAPI</span>
+                    </div>
+                    <div class="bg-gray-800 p-6 rounded-lg flex flex-col items-center card-hover">
+                        <i class="fas fa-chart-bar text-4xl text-yellow-500 mb-2"></i>
+                        <span class="text-gray-300">PowerBI</span>
+                    </div>
+                    <div class="bg-gray-800 p-6 rounded-lg flex flex-col items-center card-hover">
+                        <i class="fab fa-docker text-4xl text-blue-500 mb-2"></i>
+                        <span class="text-gray-300">Docker</span>
+                    </div>
+                    <div class="bg-gray-800 p-6 rounded-lg flex flex-col items-center card-hover">
+                        <i class="fab fa-git-alt text-4xl text-red-500 mb-2"></i>
+                        <span class="text-gray-300">Git</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-gray-900 to-black">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">
+                <span class="gradient-text">My Projects</span>
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="project-card h-80">
+                    <div class="project-inner relative w-full h-full">
+                        <div class="project-front absolute w-full h-full bg-gray-800 rounded-lg overflow-hidden">
+                            <img src="Assets/logo.jpeg" alt="Project 1" class="w-full h-40 object-cover">
+                            <div class="p-6">
+                                <h3 class="text-xl font-semibold mb-2">Sexism Alarm</h3>
+                                <p class="text-gray-300 text-sm">Discord bot to detect sexism in online communities</p>
+                                <div class="mt-4 flex flex-wrap gap-2">
+                                    <span class="px-2 py-1 bg-gray-700 text-xs rounded text-blue-400">Pytorch</span>
+                                    <span class="px-2 py-1 bg-gray-700 text-xs rounded text-green-400">Python</span>
+                                    <span class="px-2 py-1 bg-gray-700 text-xs rounded text-yellow-400">Docker</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-back absolute w-full h-full rounded-lg p-6 flex flex-col justify-center">
+                            <h3 class="text-xl font-semibold mb-4 text-center">Sexism Alarm</h3>
+                            <p class="text-gray-300 text-sm mb-4">
+                                Bi-LSTM + Self-Attention model to detect sexism in online communities. Built from scratch with Pytorch and deployed with Docker.
+                            </p>
+                            <div class="flex justify-center space-x-4">
+                                <a href="https://github.com/sergiopuertas/SexismAlarm/tree/main" target="_blank" class="text-blue-400 hover:text-blue-300">
+                                    <i class="fab fa-github"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="project-card h-80">
+                    <div class="project-inner relative w-full h-full">
+                        <div class="project-front absolute w-full h-full bg-gray-800 rounded-lg overflow-hidden">
+                            <img src="Assets/cuca.png" alt="Project 2" class="w-full h-40 object-cover">
+                            <div class="p-6">
+                                <h3 class="text-xl font-semibold mb-2">CUCA</h3>
+                                <p class="text-gray-300 text-sm">Which animal would you express your feelings to?</p>
+                                <div class="mt-4 flex flex-wrap gap-2">
+                                    <span class="px-2 py-1 bg-gray-700 text-xs rounded text-blue-400">Next.js</span>
+                                    <span class="px-2 py-1 bg-gray-700 text-xs rounded text-purple-400">MongoDB</span>
+                                    <span class="px-2 py-1 bg-gray-700 text-xs rounded text-green-400">Vercel</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-back absolute w-full h-full rounded-lg p-6 flex flex-col justify-center">
+                            <h3 class="text-xl font-semibold mb-4 text-center">CUCA</h3>
+                            <p class="text-gray-300 text-sm mb-4">
+                                Emotional-sensitive chatbot that helps you express your feelings. Built with Next.js and MongoDB, deployed on Vercel.
+                                Part of HackUDC hackathon. In collaboration with Fernando Álvarez De Lejísima and Xabier Xoán Carricoba Muñoa.
+                            </p>
+                            <div class="flex justify-center space-x-4">
+                                <a href="https://github.com/sergiopuertas/CUCA" target="_blank" class="text-blue-400 hover:text-blue-300">
+                                    <i class="fab fa-github"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 3 -->
+                <div class="project-card h-80">
+                    <div class="project-inner relative w-full h-full">
+                        <div class="project-front absolute w-full h-full bg-gray-800 rounded-lg overflow-hidden">
+                            <img src="Assets/Ali-HOP.png" alt="Project 3" class="w-full h-40 object-cover">
+                            <div class="p-6">
+                                <h3 class="text-xl font-semibold mb-2">Ali-HOP</h3>
+                                <p class="text-gray-300 text-sm">Pedagogic web for a healthy diet</p>
+                                <div class="mt-4 flex flex-wrap gap-2">
+                                    <span class="px-2 py-1 bg-gray-700 text-xs rounded text-pink-400">Python</span>
+                                    <span class="px-2 py-1 bg-gray-700 text-xs rounded text-blue-400">Streamlit</span>
+                                    <span class="px-2 py-1 bg-gray-700 text-xs rounded text-green-400">PostgreSQL</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-back absolute w-full h-full rounded-lg p-6 flex flex-col justify-center">
+                            <h3 class="text-xl font-semibold mb-4 text-center">Ali-HOP</h3>
+                            <p class="text-gray-300 text-sm mb-4">
+                                Pedagogic web for kidney-diseasesed patients. In collaboration with ERCA of Valladolid Universitary Clinic Hospital.
+                            </p>
+                            <div class="flex justify-center space-x-4">
+                                <a href="https://github.com/sergiopuertas/Ali-HOP" target="_blank" class="text-blue-400 hover:text-blue-300">
+                                    <i class="fab fa-github"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center">
+                <a href="https://github.com/sergiopuertas/" class="inline-flex items-center px-6 py-3 border border-blue-500 text-blue-400 hover:bg-blue-500 hover:text-white rounded-md transition">
+                    <i class="fab fa-github mr-2"></i> View All Projects
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 bg-black">
+        <div class="max-w-7xl mx-auto text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">
+                <span class="gradient-text">Get In Touch</span>
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-1 gap-12 max-w-2xl mx-auto">
+                <div class="text-center">
+                    <h3 class="text-2xl font-semibold mb-6">Contact Information</h3>
+                    <p class="text-gray-300 mb-8">
+                        Feel free to reach out to me for any questions or opportunities. 
+                        I'm always open to discussing new projects, creative ideas or opportunities to be part of your vision.
+                    </p>
+                    
+                    <div class="space-y-6 flex flex-col items-center">
+                        <div class="flex flex-col items-center">
+                            <div class="bg-blue-500 p-3 rounded-full mb-2">
+                                <i class="fas fa-envelope text-white"></i>
+                            </div>
+                            <div class="text-center">
+                                <h4 class="text-gray-300 font-medium">Email</h4>
+                                <a href="mailto:sergiopuertasp@gmail.com" class="text-blue-400 hover:underline">sergiopuertasp@gmail.com</a>
+                            </div>
+                        </div>
+                        
+                        <div class="flex flex-col items-center">
+                            <div class="bg-blue-500 p-3 rounded-full mb-2">
+                                <i class="fas fa-map-marker-alt text-white"></i>
+                            </div>
+                            <div class="text-center">
+                                <h4 class="text-gray-300 font-medium">Location</h4>
+                                <p class="text-gray-300">A Coruña, Spain</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="py-8 px-4 sm:px-6 lg:px-8 bg-gray-900">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <span class="text-white text-xl font-bold gradient-text">Zehiu.</span>
+                </div>
+                <div class="text-gray-400 text-sm">
+                    © 2025 Sergio Puertas Pérez. All rights reserved.
+                    Thanks to 
+                    <a href="https://huggingface.co/spaces/enzostvs/deepsite" class="text-gray-400 hover:text-blue-400 transition">
+                        DeepSite
+                    </a>
+                </div>
+                <div class="mt-4 md:mt-0">
+                    <a href="#home" class="text-gray-400 hover:text-blue-400 transition">
+                        <i class="fas fa-arrow-up"></i> Back to Top
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+        
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+                
+                // Close mobile menu if open
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+        
+        // Initialize particles.js
+        document.addEventListener('DOMContentLoaded', function() {
+            particlesJS('particles-js', {
+                "particles": {
+                    "number": {
+                        "value": 80,
+                        "density": {
+                            "enable": true,
+                            "value_area": 800
+                        }
+                    },
+                    "color": {
+                        "value": "#3b82f6"
+                    },
+                    "shape": {
+                        "type": "circle",
+                        "stroke": {
+                            "width": 0,
+                            "color": "#000000"
+                        },
+                        "polygon": {
+                            "nb_sides": 5
+                        }
+                    },
+                    "opacity": {
+                        "value": 0.5,
+                        "random": false,
+                        "anim": {
+                            "enable": false,
+                            "speed": 1,
+                            "opacity_min": 0.1,
+                            "sync": false
+                        }
+                    },
+                    "size": {
+                        "value": 3,
+                        "random": true,
+                        "anim": {
+                            "enable": false,
+                            "speed": 40,
+                            "size_min": 0.1,
+                            "sync": false
+                        }
+                    },
+                    "line_linked": {
+                        "enable": true,
+                        "distance": 150,
+                        "color": "#3b82f6",
+                        "opacity": 0.4,
+                        "width": 1
+                    },
+                    "move": {
+                        "enable": true,
+                        "speed": 2,
+                        "direction": "none",
+                        "random": false,
+                        "straight": false,
+                        "out_mode": "out",
+                        "bounce": false,
+                        "attract": {
+                            "enable": false,
+                            "rotateX": 600,
+                            "rotateY": 1200
+                        }
+                    }
+                },
+                "interactivity": {
+                    "detect_on": "canvas",
+                    "events": {
+                        "onhover": {
+                            "enable": true,
+                            "mode": "grab"
+                        },
+                        "onclick": {
+                            "enable": true,
+                            "mode": "push"
+                        },
+                        "resize": true
+                    },
+                    "modes": {
+                        "grab": {
+                            "distance": 140,
+                            "line_linked": {
+                                "opacity": 1
+                            }
+                        },
+                        "bubble": {
+                            "distance": 400,
+                            "size": 40,
+                            "duration": 2,
+                            "opacity": 8,
+                            "speed": 3
+                        },
+                        "repulse": {
+                            "distance": 200,
+                            "duration": 0.4
+                        },
+                        "push": {
+                            "particles_nb": 4
+                        },
+                        "remove": {
+                            "particles_nb": 2
+                        }
+                    }
+                },
+                "retina_detect": true
+            });
+            
+            // Animate skill bars on scroll
+            const skillBars = document.querySelectorAll('.skill-progress');
+            
+            const animateSkills = () => {
+                skillBars.forEach(bar => {
+                    const width = bar.style.width;
+                    bar.style.width = '0';
+                    setTimeout(() => {
+                        bar.style.width = width;
+                    }, 100);
+                });
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateSkills();
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {threshold: 0.1});
+            
+            observer.observe(document.getElementById('skills'));
+        });
+    </script>
+</body>
+</html>
